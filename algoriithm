@@ -1,0 +1,31 @@
+"""
+Checkpoint: Sentence analyzer
+Reads a sentence (ending with a point) character by character and
+determines its length, number of words, and number of vowels.
+Only three counters are used: length, words, vowels.
+"""
+
+sentence = input("Enter a sentence ending with a point: ")
+
+length = 0   # number of characters (the final point is not counted)
+words = 0    # number of words (words are separated by a single space)
+vowels = 0   # number of vowels
+
+for ch in sentence:
+    if ch == ".":            # the point marks the end of the sentence
+        break
+
+    length += 1              # every character is treated separately
+
+    if ch == " ":            # one space = one word just ended
+        words += 1
+    elif ch.lower() in "aeiou":
+        vowels += 1
+
+# The last word is not followed by a space (it is followed by the point)
+if length > 0:
+    words += 1
+
+print("Length of the sentence:", length)
+print("Number of words:", words)
+print("Number of vowels:", vowels)
